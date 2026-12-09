@@ -1,24 +1,32 @@
-# Asset Credits and Licensing
+# Required assets
 
-No third-party assets are used. All code, text and (once generated) images are original to this project.
-Fonts: system fonts only (Georgia/serif). Audio: optional, omitted; the game runs silently if files are missing.
+The game references these files from the `assets/` folder. Until they are uploaded, the game still works: a missing background shows a coloured gradient, and a missing portrait shows a coloured circle with the speaker's initial. The browser console will show 404 messages for the missing files until they are added.
 
-## Image status
-Image-generation tools were not available when this was built, so the 8 image files are NOT yet created:
-backgrounds/office.jpg, library.jpg, infinity_study.jpg, hospital.jpg, vault.jpg and portraits/ramanujan.png, hardy.png, player.png.
-The game falls back to colour gradients and hidden portraits until they exist.
+No sprites, sprite sheets, icons, or audio files are required. All puzzles and interface elements are drawn with HTML and CSS.
 
-## Style line (prefix every prompt)
-"Flat 2D illustration, warm lamplight, soft hand-painted look, early 1900s historical atmosphere, elegant composition, muted earthy colors, detailed but uncluttered, no text, no letters, no watermarks."
+## Backgrounds (5)
 
-## Prompts (backgrounds 1600x900, JPG under 300 KB)
-- office: Madras Port Trust office, 1912. Wooden desk, papers, ink bottles, notebooks, tall windows, warm sunlight, period furniture.
-- library: Historic Cambridge library. Tall wooden shelves, large reading tables, stacked old books, warm light.
-- infinity_study: Surreal mathematical space. Floating geometric patterns, endless staircase, abstract symbols (no readable text), deep blue and gold, dreamlike light.
-- hospital: Early 1900s hospital room. Wooden furniture, bed by window, books and papers, gentle daylight, peaceful.
-- vault: Antique stone chamber. Large sealed vault door, four lock mechanisms, golden light, ancient notebook on pedestal.
+Format: JPG, 1600 x 900 px, under 300 KB, landscape.
 
-## Prompts (portraits ~600x900, PNG, transparent background, half-body)
-- ramanujan: Indian mathematician, early 1900s formal clothing, dark hair, calm thoughtful expression, respectful depiction.
-- hardy: British mathematician, early 1900s formal clothing, intelligent thoughtful expression.
-- player: Young mathematician, early 1900s clothing, curious expression, neutral appearance.
+| File | Scene |
+| --- | --- |
+| `assets/office.jpg` | Madras Port Trust office, 1912 (desk, ledgers, window light) |
+| `assets/library.jpg` | Trinity College library, Cambridge, 1914 (tall shelves, reading desks) |
+| `assets/infinity.jpg` | The Study of Infinity (abstract night sky with fine mathematical lines) |
+| `assets/hospital.jpg` | Putney hospital, 1918 (ward room, window, soft daylight) |
+| `assets/vault.jpg` | The final vault (stone walls, iron door, dim lamp) |
+
+## Portraits (3)
+
+Format: PNG with transparent background, 512 x 512 px square, the figure from the waist up, facing forward or slightly turned.
+
+| File | Character |
+| --- | --- |
+| `assets/ramanujan.png` | Srinivasa Ramanujan (early 1900s Indian mathematician, shown as an adult) |
+| `assets/hardy.png` | G. H. Hardy (English mathematician, early 1900s) |
+| `assets/player.png` | The player, a modern student reading the notebook (neutral, not tied to a specific gender) |
+
+## Notes
+
+- Keep file names exactly as listed; the paths are set in `js/assets.js`.
+- Use appropriate, non-misleading depictions of historical people.
