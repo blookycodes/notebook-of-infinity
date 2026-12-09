@@ -91,7 +91,7 @@ Rule: work only in your own files. Each person builds with their own AI assistan
 
 ## 7. Art direction
 
-5 backgrounds (office, library, infinity, hospital, vault; 1600x900 JPG or WebP under 300 KB) and 3 portraits (ramanujan, hardy, player; about 600x900 PNG, transparent background). Use one image tool and one fixed style line in every prompt, for example: "flat 2D illustration, warm lamplight, soft hand-painted look, early 1900s, no text". Reuse the same character description each time. File names are lowercase with no spaces. Keep a credits list and check each tool's licence terms. The game must work with placeholder gradients if images are missing.
+5 backgrounds (office, library, infinity, hospital, vault; 1600x900 JPG or WebP under 300 KB) and 3 portraits (ramanujan, hardy, player; 512x512 PNG, transparent background). Use one image tool and one fixed style line in every prompt, for example: "flat 2D illustration, warm lamplight, soft hand-painted look, early 1900s, no text". Reuse the same character description each time. File names are lowercase with no spaces. Keep a credits list and check each tool's licence terms. The game must work with placeholder gradients if images are missing.
 
 ## 8. History facts (keep accurate)
 

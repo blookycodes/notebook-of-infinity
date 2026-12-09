@@ -18,7 +18,7 @@ Format: JPG, 1600 x 900 px, under 300 KB, landscape.
 
 ## Portraits (3)
 
-Format: PNG with transparent background, about 600 x 900 px, the figure from the waist up or full length, facing forward or slightly turned.
+Format: PNG with transparent background, 512 x 512 px square, the figure from the waist up, facing forward or slightly turned.
 
 | File | Character |
 | --- | --- |
