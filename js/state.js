@@ -5,6 +5,7 @@ window.Game = window.Game || {};
 
   var SAVE_KEY = 'rne_save';
   var RUNS_KEY = 'rne_runs';
+  var LAST_PRESETS_KEY = 'rne_last_presets';
   var MAX_RUNS = 10;
   var NAME_LIMIT = 16;
   var SAVE_EVERY_TICKS = 15;
@@ -92,6 +93,38 @@ window.Game = window.Game || {};
     return value.filter(function (item) { return typeof item === 'string'; });
   }
 
+  // Keeps only whole, non-negative preset numbers from a saved map of puzzle keys.
+  function presetMap(value) {
+    var result = {};
+    if (!value || typeof value !== 'object' || Array.isArray(value)) { return result; }
+    Object.keys(value).forEach(function (key) {
+      var n = Number(value[key]);
+      if (isFinite(n) && n >= 0 && Math.floor(n) === n) { result[key] = n; }
+    });
+    return result;
+  }
+
+  // Picks a random preset for every puzzle, avoiding the preset used in the previous run when there is a choice.
+  function pickPresets() {
+    var last = presetMap(readJson(LAST_PRESETS_KEY));
+    var chosen = {};
+    var puzzles = Game.puzzles || {};
+    Object.keys(puzzles).forEach(function (key) {
+      var count = Array.isArray(puzzles[key].presets) ? puzzles[key].presets.length : 0;
+      if (count <= 1) {
+        chosen[key] = 0;
+        return;
+      }
+      var options = [];
+      for (var i = 0; i < count; i += 1) {
+        if (i !== last[key]) { options.push(i); }
+      }
+      chosen[key] = options[Math.floor(Math.random() * options.length)];
+    });
+    storageSet(LAST_PRESETS_KEY, JSON.stringify(chosen));
+    return chosen;
+  }
+
   // Converts a saved run object into a complete state object with safe defaults.
   function normalizeSave(raw) {
     return {
@@ -100,7 +133,9 @@ window.Game = window.Game || {};
       solved: stringList(raw.solved),
       pages: stringList(raw.pages),
       hints: toNonNegative(raw.hints),
-      seconds: toNonNegative(raw.seconds)
+      seconds: toNonNegative(raw.seconds),
+      // Saves from before presets existed have none, so they keep the original puzzles (preset 0).
+      presets: presetMap(raw.presets)
     };
   }
 
@@ -154,7 +189,8 @@ window.Game = window.Game || {};
       solved: [],
       pages: [],
       hints: 0,
-      seconds: 0
+      seconds: 0,
+      presets: pickPresets()
     };
     paused = false;
     ticks = 0;
@@ -216,6 +252,11 @@ window.Game = window.Game || {};
     current.hints += 1;
     persist();
     return current.hints;
+  }
+
+  // Returns the preset number chosen for a puzzle in this run, or 0 when none was chosen.
+  function getPreset(key) {
+    return current && current.presets && typeof current.presets[key] === 'number' ? current.presets[key] : 0;
   }
 
   // Returns the number of hints used in this run.
@@ -302,6 +343,7 @@ window.Game = window.Game || {};
     getPages: getPages,
     addHint: addHint,
     getHints: getHints,
+    getPreset: getPreset,
     getSeconds: getSeconds,
     getName: getName,
     pause: pause,

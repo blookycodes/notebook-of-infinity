@@ -18,7 +18,7 @@ Format: JPG, 1344 x 768 px, under 300 KB, landscape.
 
 ## Portraits (3)
 
-Format: PNG with transparent background. Each frame is 312 x 341 px, the figure from the waist up. `ramanujan.png` and `hardy.png` are 3 x 3 sprite sheets of nine frames (936 x 1023 px in total), read left to right, top to bottom. `player.png` is a single 312 x 341 px frame.
+Format: PNG with transparent background, the figure from the waist up, roughly 312 x 341 px. Each portrait is currently a single image (`cols: 1, rows: 1` in `js/assets.js`) and is scaled to fit the portrait box without stretching. If a multi-frame sprite sheet is uploaded later, set its `cols` and `rows` in `js/assets.js` to match.
 
 | File | Character |
 | --- | --- |
@@ -30,3 +30,8 @@ Format: PNG with transparent background. Each frame is 312 x 341 px, the figure 
 
 - Keep file names exactly as listed; the paths are set in `js/assets.js`.
 - Use appropriate, non-misleading depictions of historical people.
+
+## Fonts
+
+- `assets/fonts/montserrat-latin-variable.woff2`: Montserrat by Julieta Ulanovsky and the Montserrat Project Authors, licensed under the SIL Open Font License 1.1 (`assets/fonts/Montserrat-OFL.txt`). It is bundled locally and used for all headings.
+- Body text uses Helvetica Neue, a system font that is not bundled. Devices without it fall back to Helvetica, then Arial.

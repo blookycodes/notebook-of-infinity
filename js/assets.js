@@ -12,10 +12,11 @@ window.Game = window.Game || {};
       hospital: 'assets/hospital.jpg',
       vault: 'assets/vault.jpg'
     },
-    // Portrait sheets: each frame is 312 x 341 px, read left to right, top to bottom. Frame 0 is the top-left.
+    // Portraits: cols/rows describe the sprite sheet layout (frames read left to right, top to bottom; frame 0 is the top-left).
+    // The current images are single portraits, so each uses cols: 1, rows: 1. Change these if a multi-frame sheet is uploaded.
     portraits: {
-      ramanujan: { src: 'assets/ramanujan.png', cols: 3, rows: 3 },
-      hardy: { src: 'assets/hardy.png', cols: 3, rows: 3 },
+      ramanujan: { src: 'assets/ramanujan.png', cols: 1, rows: 1 },
+      hardy: { src: 'assets/hardy.png', cols: 1, rows: 1 },
       player: { src: 'assets/player.png', cols: 1, rows: 1 }
     },
     colors: {
