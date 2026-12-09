@@ -170,8 +170,14 @@ window.Game = window.Game || {};
       var sprite = el('div', 'portrait-sprite');
       sprite.setAttribute('role', 'img');
       sprite.setAttribute('aria-label', speaker || '');
-      sprite.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
-      sprite.style.backgroundPosition = (cols > 1 ? (col / (cols - 1)) * 100 : 0) + '% ' + (rows > 1 ? (row / (rows - 1)) * 100 : 0) + '%';
+      if (cols === 1 && rows === 1) {
+        // A single image keeps its own proportions and stands on the bottom of the portrait box.
+        sprite.style.backgroundSize = 'contain';
+        sprite.style.backgroundPosition = 'center bottom';
+      } else {
+        sprite.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
+        sprite.style.backgroundPosition = (cols > 1 ? (col / (cols - 1)) * 100 : 0) + '% ' + (rows > 1 ? (row / (rows - 1)) * 100 : 0) + '%';
+      }
       var probe = new Image();
       probe.onload = function () {
         sprite.style.backgroundImage = 'url("' + sheet.src + '")';
