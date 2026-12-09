@@ -91,7 +91,7 @@ Rule: work only in your own files. Each person builds with their own AI assistan
 
 ## 7. Art direction
 
-5 backgrounds (office, library, infinity, hospital, vault; 1600x900 JPG or WebP under 300 KB) and 3 portraits (ramanujan, hardy, player; 512x512 PNG, transparent background). Use one image tool and one fixed style line in every prompt, for example: "flat 2D illustration, warm lamplight, soft hand-painted look, early 1900s, no text". Reuse the same character description each time. File names are lowercase with no spaces. Keep a credits list and check each tool's licence terms. The game must work with placeholder gradients if images are missing.
+5 backgrounds (office, library, infinity, hospital, vault; 1344x768 JPG or WebP under 300 KB) and 3 portraits (ramanujan, hardy, player; 312x341 PNG frames, transparent background; ramanujan and hardy are 3x3 sprite sheets of nine frames, player is a single frame). Use one image tool and one fixed style line in every prompt, for example: "flat 2D illustration, warm lamplight, soft hand-painted look, early 1900s, no text". Reuse the same character description each time. File names are lowercase with no spaces. Keep a credits list and check each tool's licence terms. The game must work with placeholder gradients if images are missing.
 
 ## 8. History facts (keep accurate)
 
@@ -229,7 +229,7 @@ CONTRACT 5: ASSETS (owner C, js/assets.js)
 ==============================================================
 Game.assets = {
   bg: { office: "assets/office.jpg", library: "assets/library.jpg", infinity: "assets/infinity.jpg", hospital: "assets/hospital.jpg", vault: "assets/vault.jpg" },
-  portraits: { ramanujan: "assets/ramanujan.png", hardy: "assets/hardy.png", player: "assets/player.png" },
+  portraits: { ramanujan: { src: "assets/ramanujan.png", cols: 3, rows: 3 }, hardy: { src: "assets/hardy.png", cols: 3, rows: 3 }, player: { src: "assets/player.png", cols: 1, rows: 1 } },
   colors: { office: "#...", library: "#...", infinity: "#...", hospital: "#...", vault: "#..." }
 };
 The engine uses an image if it loads. Otherwise it shows a CSS gradient built from colors, plus a coloured circle with the speaker's initial. Missing images must never break the game.
