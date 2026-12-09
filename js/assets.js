@@ -12,10 +12,11 @@ window.Game = window.Game || {};
       hospital: 'assets/hospital.jpg',
       vault: 'assets/vault.jpg'
     },
+    // Portrait sheets: each frame is 312 x 341 px, read left to right, top to bottom. Frame 0 is the top-left.
     portraits: {
-      ramanujan: 'assets/ramanujan.png',
-      hardy: 'assets/hardy.png',
-      player: 'assets/player.png'
+      ramanujan: { src: 'assets/ramanujan.png', cols: 3, rows: 3 },
+      hardy: { src: 'assets/hardy.png', cols: 3, rows: 3 },
+      player: { src: 'assets/player.png', cols: 1, rows: 1 }
     },
     colors: {
       office: '#5a4129',

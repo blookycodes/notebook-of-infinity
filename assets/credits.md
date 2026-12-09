@@ -6,7 +6,7 @@ No sprites, sprite sheets, icons, or audio files are required. All puzzles and i
 
 ## Backgrounds (5)
 
-Format: JPG, 1600 x 900 px, under 300 KB, landscape.
+Format: JPG, 1344 x 768 px, under 300 KB, landscape.
 
 | File | Scene |
 | --- | --- |
@@ -18,7 +18,7 @@ Format: JPG, 1600 x 900 px, under 300 KB, landscape.
 
 ## Portraits (3)
 
-Format: PNG with transparent background, 512 x 512 px square, the figure from the waist up, facing forward or slightly turned.
+Format: PNG with transparent background. Each frame is 312 x 341 px, the figure from the waist up. `ramanujan.png` and `hardy.png` are 3 x 3 sprite sheets of nine frames (936 x 1023 px in total), read left to right, top to bottom. `player.png` is a single 312 x 341 px frame.
 
 | File | Character |
 | --- | --- |

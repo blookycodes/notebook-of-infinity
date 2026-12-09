@@ -154,20 +154,31 @@ window.Game = window.Game || {};
     probe.src = path;
   }
 
-  // Builds the speaker portrait: an image when it loads, otherwise a circle with the speaker's initial.
-  function buildPortrait(speaker, key) {
+  // Builds the speaker portrait from one frame of a sprite sheet; shows a circle with the speaker's initial until the sheet loads.
+  function buildPortrait(speaker, key, frame) {
     var wrap = el('div', 'portrait');
     var initial = el('span', 'portrait-initial', (speaker || '?').charAt(0));
     initial.setAttribute('aria-hidden', 'true');
     wrap.appendChild(initial);
-    var path = Game.assets && Game.assets.portraits && Game.assets.portraits[key];
-    if (path) {
-      var img = el('img', 'portrait-img');
-      img.alt = speaker || '';
-      img.onload = function () { initial.hidden = true; };
-      img.onerror = function () { img.hidden = true; };
-      img.src = path;
-      wrap.appendChild(img);
+    var sheet = Game.assets && Game.assets.portraits && Game.assets.portraits[key];
+    if (sheet && sheet.src) {
+      var cols = sheet.cols || 1;
+      var rows = sheet.rows || 1;
+      var index = Math.max(0, Math.min(cols * rows - 1, frame || 0));
+      var col = index % cols;
+      var row = Math.floor(index / cols);
+      var sprite = el('div', 'portrait-sprite');
+      sprite.setAttribute('role', 'img');
+      sprite.setAttribute('aria-label', speaker || '');
+      sprite.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
+      sprite.style.backgroundPosition = (cols > 1 ? (col / (cols - 1)) * 100 : 0) + '% ' + (rows > 1 ? (row / (rows - 1)) * 100 : 0) + '%';
+      var probe = new Image();
+      probe.onload = function () {
+        sprite.style.backgroundImage = 'url("' + sheet.src + '")';
+        initial.hidden = true;
+      };
+      probe.src = sheet.src;
+      wrap.appendChild(sprite);
     }
     return wrap;
   }
@@ -189,7 +200,7 @@ window.Game = window.Game || {};
     stats.appendChild(makeButton('Pause', 'hud-btn', openPause));
     hud.appendChild(stats);
     stage.appendChild(hud);
-    stage.appendChild(buildPortrait(line.speaker, line.portrait));
+    stage.appendChild(buildPortrait(line.speaker, line.portrait, line.frame));
     return stage;
   }
 

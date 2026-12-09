@@ -185,13 +185,13 @@ input:focus-visible {
   bottom: 0;
   z-index: 1;
   height: 70%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 312 / 341;
 }
 
-.portrait-img {
-  display: block;
-  height: 100%;
-  width: auto;
+.portrait-sprite {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
 }
 
 .portrait-initial {
