@@ -654,22 +654,32 @@ window.Game = window.Game || {};
   function showMenu() {
     Game.state.pause();
     screen(function (section) {
+      var hero = el('header', 'menu-hero');
+      var heroCopy = el('div', 'menu-hero-copy');
+      heroCopy.appendChild(el('p', 'menu-eyebrow', 'A story-driven escape room'));
       var title = el('h1', 'title', 'Notebook of Infinity');
       title.tabIndex = -1;
       title.setAttribute('data-focus', '');
-      section.appendChild(title);
-      section.appendChild(el('p', 'subtitle', 'A story-driven escape room about the mathematician Srinivasa Ramanujan.'));
+      heroCopy.appendChild(title);
+      heroCopy.appendChild(el('p', 'subtitle', 'Step into the world of Srinivasa Ramanujan, where every page holds a secret.'));
+      hero.appendChild(heroCopy);
+      hero.appendChild(el('span', 'hero-caption', 'MADRAS · CAMBRIDGE · 1919'));
+      section.appendChild(hero);
 
+      var hasSave = Game.state.hasSave();
+      var menuFrame = el('div', 'menu-frame');
+      var menuHeading = el('p', 'menu-section-label', hasSave ? 'Your story is waiting' : 'Begin your investigation');
       var menu = el('nav', 'menu');
       menu.setAttribute('aria-label', 'Main menu');
-      var hasSave = Game.state.hasSave();
       if (hasSave) {
         menu.appendChild(makeButton('Continue', 'btn btn-primary', continueGame));
       }
       menu.appendChild(makeButton('New Game', hasSave ? 'btn' : 'btn btn-primary', showNameEntry));
       menu.appendChild(makeButton('Leaderboard', 'btn', showLeaderboard));
       menu.appendChild(makeButton('How to Play', 'btn', showHowToPlay));
-      section.appendChild(menu);
+      menuFrame.appendChild(menuHeading);
+      menuFrame.appendChild(menu);
+      section.appendChild(menuFrame);
     });
   }
 
