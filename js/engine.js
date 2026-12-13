@@ -156,7 +156,8 @@ window.Game = window.Game || {};
 
   // Builds the speaker portrait directly from its image, avoiding a letter placeholder and background-image repaint.
   function buildPortrait(speaker, key, frame) {
-    var wrap = el('div', 'portrait');
+    var side = key === 'player' ? 'portrait-right' : 'portrait-left';
+    var wrap = el('div', 'portrait ' + side);
     var sheet = Game.assets && Game.assets.portraits && Game.assets.portraits[key];
     if (sheet && sheet.src) {
       var cols = sheet.cols || 1;
@@ -194,7 +195,15 @@ window.Game = window.Game || {};
     var stage = el('div', 'stage');
     applyBackground(stage, line.bg);
     var hud = el('div', 'hud');
-    hud.appendChild(el('p', 'hud-scene', 'Scene ' + line.scene + ': ' + line.sceneLabel));
+    var sceneLabel = el('div', 'hud-scene');
+    sceneLabel.setAttribute('role', 'group');
+    sceneLabel.setAttribute('aria-label', 'Scene ' + line.scene + ': ' + line.sceneLabel);
+    var sceneIndex = String(line.scene).padStart(2, '0');
+    var sceneStamp = el('span', 'hud-scene-stamp', 'Field Note ' + sceneIndex);
+    sceneStamp.setAttribute('aria-hidden', 'true');
+    sceneLabel.appendChild(sceneStamp);
+    sceneLabel.appendChild(el('span', 'hud-scene-title', line.sceneLabel));
+    hud.appendChild(sceneLabel);
     var stats = el('div', 'hud-stats');
     var time = el('span');
     time.setAttribute('data-hud-time', '');
