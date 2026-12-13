@@ -154,12 +154,10 @@ window.Game = window.Game || {};
     probe.src = path;
   }
 
-  // Builds the speaker portrait from one frame of a sprite sheet; shows a circle with the speaker's initial until the sheet loads.
+  // Builds the speaker portrait directly from its image, avoiding a letter placeholder and background-image repaint.
   function buildPortrait(speaker, key, frame) {
-    var wrap = el('div', 'portrait');
-    var initial = el('span', 'portrait-initial', (speaker || '?').charAt(0));
-    initial.setAttribute('aria-hidden', 'true');
-    wrap.appendChild(initial);
+    var side = key === 'player' ? 'portrait-right' : 'portrait-left';
+    var wrap = el('div', 'portrait ' + side);
     var sheet = Game.assets && Game.assets.portraits && Game.assets.portraits[key];
     if (sheet && sheet.src) {
       var cols = sheet.cols || 1;
@@ -167,24 +165,27 @@ window.Game = window.Game || {};
       var index = Math.max(0, Math.min(cols * rows - 1, frame || 0));
       var col = index % cols;
       var row = Math.floor(index / cols);
-      var sprite = el('div', 'portrait-sprite');
-      sprite.setAttribute('role', 'img');
-      sprite.setAttribute('aria-label', speaker || '');
       if (cols === 1 && rows === 1) {
-        // A single image keeps its own proportions and stands on the bottom of the portrait box.
-        sprite.style.backgroundSize = 'contain';
-        sprite.style.backgroundPosition = 'center bottom';
+        var image = el('img', 'portrait-sprite');
+        image.alt = speaker || '';
+        image.decoding = 'async';
+        image.loading = 'eager';
+        if (key === 'ramanujan') { image.fetchPriority = 'high'; }
+        image.src = sheet.src;
+        wrap.appendChild(image);
       } else {
+        var sprite = el('div', 'portrait-sprite');
+        sprite.setAttribute('role', 'img');
+        sprite.setAttribute('aria-label', speaker || '');
         sprite.style.backgroundSize = (cols * 100) + '% ' + (rows * 100) + '%';
         sprite.style.backgroundPosition = (cols > 1 ? (col / (cols - 1)) * 100 : 0) + '% ' + (rows > 1 ? (row / (rows - 1)) * 100 : 0) + '%';
+        var probe = new Image();
+        probe.onload = function () {
+          sprite.style.backgroundImage = 'url("' + sheet.src + '")';
+        };
+        probe.src = sheet.src;
+        wrap.appendChild(sprite);
       }
-      var probe = new Image();
-      probe.onload = function () {
-        sprite.style.backgroundImage = 'url("' + sheet.src + '")';
-        initial.hidden = true;
-      };
-      probe.src = sheet.src;
-      wrap.appendChild(sprite);
     }
     return wrap;
   }
@@ -194,7 +195,15 @@ window.Game = window.Game || {};
     var stage = el('div', 'stage');
     applyBackground(stage, line.bg);
     var hud = el('div', 'hud');
-    hud.appendChild(el('p', 'hud-scene', 'Scene ' + line.scene + ': ' + line.sceneLabel));
+    var sceneLabel = el('div', 'hud-scene');
+    sceneLabel.setAttribute('role', 'group');
+    sceneLabel.setAttribute('aria-label', 'Scene ' + line.scene + ': ' + line.sceneLabel);
+    var sceneIndex = String(line.scene).padStart(2, '0');
+    var sceneStamp = el('span', 'hud-scene-stamp', 'Field Note ' + sceneIndex);
+    sceneStamp.setAttribute('aria-hidden', 'true');
+    sceneLabel.appendChild(sceneStamp);
+    sceneLabel.appendChild(el('span', 'hud-scene-title', line.sceneLabel));
+    hud.appendChild(sceneLabel);
     var stats = el('div', 'hud-stats');
     var time = el('span');
     time.setAttribute('data-hud-time', '');
@@ -654,22 +663,32 @@ window.Game = window.Game || {};
   function showMenu() {
     Game.state.pause();
     screen(function (section) {
+      var hero = el('header', 'menu-hero');
+      var heroCopy = el('div', 'menu-hero-copy');
+      heroCopy.appendChild(el('p', 'menu-eyebrow', 'A story-driven escape room'));
       var title = el('h1', 'title', 'Notebook of Infinity');
       title.tabIndex = -1;
       title.setAttribute('data-focus', '');
-      section.appendChild(title);
-      section.appendChild(el('p', 'subtitle', 'A story-driven escape room about the mathematician Srinivasa Ramanujan.'));
+      heroCopy.appendChild(title);
+      heroCopy.appendChild(el('p', 'subtitle', 'Step into the world of Srinivasa Ramanujan, where every page holds a secret.'));
+      hero.appendChild(heroCopy);
+      hero.appendChild(el('span', 'hero-caption', 'MADRAS · CAMBRIDGE · 1919'));
+      section.appendChild(hero);
 
+      var hasSave = Game.state.hasSave();
+      var menuFrame = el('div', 'menu-frame');
+      var menuHeading = el('p', 'menu-section-label', hasSave ? 'Your story is waiting' : 'Begin your investigation');
       var menu = el('nav', 'menu');
       menu.setAttribute('aria-label', 'Main menu');
-      var hasSave = Game.state.hasSave();
       if (hasSave) {
         menu.appendChild(makeButton('Continue', 'btn btn-primary', continueGame));
       }
       menu.appendChild(makeButton('New Game', hasSave ? 'btn' : 'btn btn-primary', showNameEntry));
       menu.appendChild(makeButton('Leaderboard', 'btn', showLeaderboard));
       menu.appendChild(makeButton('How to Play', 'btn', showHowToPlay));
-      section.appendChild(menu);
+      menuFrame.appendChild(menuHeading);
+      menuFrame.appendChild(menu);
+      section.appendChild(menuFrame);
     });
   }
 
